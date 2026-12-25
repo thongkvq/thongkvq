@@ -1,0 +1,293 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-labelledby="banner-title banner-desc">
+  <title id="banner-title">Thông Khương — PARODA</title>
+  <desc id="banner-desc">Banner của Thông Khương (PARODA): Làm phần mềm cho máy tính, màn hình và những việc lặp lại mỗi ngày, với họa tiết mạch tản nhiệt nước PC, đồng hồ đo và màn hình LCD nhỏ.</desc>
+  <defs>
+    <linearGradient id="accent-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#e11d48"/>
+      <stop offset="52%" stop-color="#7c3aed"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+    <linearGradient id="block-fins-grad" gradientUnits="userSpaceOnUse" x1="718" y1="68" x2="770" y2="110">
+      <stop offset="0%" stop-color="#e11d48"/>
+      <stop offset="50%" stop-color="#7c3aed"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+    <linearGradient id="rad-bar-grad" gradientUnits="userSpaceOnUse" x1="1008" y1="77" x2="1130" y2="77">
+      <stop offset="0%" stop-color="#e11d48"/>
+      <stop offset="52%" stop-color="#7c3aed"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+    <linearGradient id="accent-diag" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e11d48"/>
+      <stop offset="50%" stop-color="#7c3aed"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <linearGradient id="bg-panel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fafbfd"/>
+      <stop offset="60%" stop-color="#f6f8fa"/>
+      <stop offset="100%" stop-color="#f3f6fb"/>
+    </linearGradient>
+    <linearGradient id="lcd-bg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f4f7fc"/>
+    </linearGradient>
+    <linearGradient id="spark-fill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#7c3aed" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#2563eb" stop-opacity="0.0"/>
+    </linearGradient>
+    <radialGradient id="ambient-red" cx="18%" cy="22%" r="48%">
+      <stop offset="0%" stop-color="#e11d48" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#e11d48" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ambient-blue" cx="84%" cy="76%" r="52%">
+      <stop offset="0%" stop-color="#2563eb" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#2563eb" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dot-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1" fill="#cbd5e1" opacity="0.7"/>
+    </pattern>
+    <clipPath id="card-clip">
+      <rect x="8" y="8" width="1184" height="304" rx="16"/>
+    </clipPath>
+    <filter id="soft-glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <style>
+    .font-sans {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Liberation Sans", sans-serif;
+    }
+    .font-mono {
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    }
+    .flow-pulse {
+      stroke-dasharray: 42 380;
+      stroke-dashoffset: 0;
+      animation: coolantFlow 7.5s linear infinite;
+    }
+    .flow-pulse-2 {
+      stroke-dasharray: 26 396;
+      stroke-dashoffset: -210;
+      animation: coolantFlow2 7.5s linear infinite;
+    }
+    .led-breathe {
+      animation: ledPulse 4.5s ease-in-out infinite;
+    }
+    .gauge-needle {
+      transform-origin: 744px 222px;
+      animation: needleDrift 8s ease-in-out infinite;
+    }
+    .lcd-cursor {
+      animation: cursorBlink 2.8s steps(2, start) infinite;
+    }
+    @keyframes coolantFlow {
+      from { stroke-dashoffset: 422; }
+      to   { stroke-dashoffset: 0; }
+    }
+    @keyframes coolantFlow2 {
+      from { stroke-dashoffset: 212; }
+      to   { stroke-dashoffset: -210; }
+    }
+    @keyframes ledPulse {
+      0%, 100% { opacity: 1; }
+      50%      { opacity: 0.4; }
+    }
+    @keyframes needleDrift {
+      0%, 100% { transform: rotate(0deg); }
+      50%      { transform: rotate(5deg); }
+    }
+    @keyframes cursorBlink {
+      0%, 100% { opacity: 0.9; }
+      50%      { opacity: 0.25; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .flow-pulse,
+      .flow-pulse-2,
+      .led-breathe,
+      .gauge-needle,
+      .lcd-cursor {
+        animation: none !important;
+      }
+    }
+  </style>
+
+  <!-- Base canvas matching GitHub light -->
+  <rect width="1200" height="320" fill="#ffffff"/>
+
+  <!-- Main framed card -->
+  <g clip-path="url(#card-clip)">
+    <rect x="8" y="8" width="1184" height="304" rx="16" fill="url(#bg-panel)"/>
+    <rect x="8" y="8" width="1184" height="304" fill="url(#ambient-red)"/>
+    <rect x="8" y="8" width="1184" height="304" fill="url(#ambient-blue)"/>
+    <!-- Subtle technical grid on hardware side -->
+    <rect x="648" y="8" width="544" height="304" fill="url(#dot-grid)"/>
+    <!-- Vertical divider hairline -->
+    <line x1="648" y1="36" x2="648" y2="284" stroke="#d0d7de" stroke-width="1" stroke-dasharray="3 5"/>
+    <!-- Top accent hairline -->
+    <rect x="8" y="8" width="1184" height="2.5" fill="url(#accent-grad)" opacity="0.9"/>
+  </g>
+  <rect x="8.5" y="8.5" width="1183" height="303" rx="16" fill="none" stroke="#d0d7de" stroke-width="1"/>
+
+  <!-- LEFT COLUMN: Identity & Tagline -->
+  <g id="identity">
+    <!-- PARODA badge -->
+    <rect x="56" y="54" width="110" height="26" rx="13" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
+    <circle cx="72" cy="67" r="3.5" fill="#e11d48" class="led-breathe"/>
+    <text x="84" y="71.5" class="font-mono" font-size="12" font-weight="600" letter-spacing="2.6" fill="#24292f">PARODA</text>
+    <line x1="178" y1="67" x2="296" y2="67" stroke="#d0d7de" stroke-width="1"/>
+
+    <!-- Name -->
+    <text x="56" y="152" class="font-sans" font-size="54" font-weight="700" letter-spacing="-0.8" fill="#1f2328">Thông Khương</text>
+
+    <!-- Gradient rule -->
+    <rect x="56" y="172" width="124" height="3.5" rx="1.75" fill="url(#accent-grad)"/>
+
+    <!-- Tagline -->
+    <text x="56" y="214" class="font-sans" font-size="17.5" font-weight="400" fill="#4b5563">Làm phần mềm cho máy tính, màn hình</text>
+    <text x="56" y="241" class="font-sans" font-size="17.5" font-weight="400" fill="#4b5563">và những việc lặp lại mỗi ngày</text>
+
+    <!-- Minimal corner registration marks -->
+    <g stroke="#cbd5e1" stroke-width="1" fill="none">
+      <path d="M56 274 h14 M56 274 v-8"/>
+      <path d="M610 274 h-14 M610 274 v-8"/>
+    </g>
+  </g>
+
+  <!-- RIGHT COLUMN: Water-cooling Loop, Gauge & LCD Panel -->
+  <g id="hardware-motif">
+    <!-- COOLANT LOOP TUBING -->
+    <path id="loop-track"
+          d="M 792 84 H 956 Q 970 84 970 70 V 66 Q 970 54 982 54 H 996
+             M 1068 112 V 126 Q 1068 136 1058 136 H 824 Q 810 136 810 150 V 262 Q 810 276 796 276 H 744
+             M 744 166 V 134"
+          fill="none" stroke="#e2e8f0" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <path id="coolant-circuit"
+          d="M 744 134 V 166
+             M 792 84 H 958 Q 970 84 970 72 V 64 Q 970 54 980 54 H 996
+             M 1068 112 V 124 Q 1068 136 1056 136 H 822 Q 810 136 810 148 V 264 Q 810 276 798 276 H 744"
+          fill="none" stroke="url(#accent-grad)" stroke-width="2.2" stroke-opacity="0.45" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Animated flowing pulse along the primary tubing loop -->
+    <path d="M 744 134 V 166 M 792 84 H 958 Q 970 84 970 72 V 64 Q 970 54 980 54 H 996 M 1068 112 V 124 Q 1068 136 1056 136 H 822 Q 810 136 810 148 V 264 Q 810 276 798 276 H 744"
+          fill="none" stroke="url(#accent-diag)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#soft-glow)" class="flow-pulse"/>
+    <path d="M 744 134 V 166 M 792 84 H 958 Q 970 84 970 72 V 64 Q 970 54 980 54 H 996 M 1068 112 V 124 Q 1068 136 1056 136 H 822 Q 810 136 810 148 V 264 Q 810 276 798 276 H 744"
+          fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.85" class="flow-pulse-2"/>
+
+    <!-- Branch line into LCD sensor port -->
+    <path d="M 810 184 H 842" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3 3"/>
+    <circle cx="810" cy="184" r="3" fill="#7c3aed"/>
+
+    <!-- 1. CPU/GPU WATERBLOCK -->
+    <g id="waterblock">
+      <rect x="696" y="44" width="96" height="90" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+      <rect x="706" y="54" width="76" height="70" rx="7" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+      <g stroke="url(#block-fins-grad)" stroke-width="1.6" stroke-linecap="round" opacity="0.85">
+        <line x1="720" y1="68" x2="720" y2="110"/>
+        <line x1="726" y1="68" x2="726" y2="110"/>
+        <line x1="732" y1="68" x2="732" y2="110"/>
+        <line x1="738" y1="68" x2="738" y2="110"/>
+        <line x1="744" y1="68" x2="744" y2="110"/>
+        <line x1="750" y1="68" x2="750" y2="110"/>
+        <line x1="756" y1="68" x2="756" y2="110"/>
+        <line x1="762" y1="68" x2="762" y2="110"/>
+        <line x1="768" y1="68" x2="768" y2="110"/>
+      </g>
+      <circle cx="705" cy="53" r="2" fill="#94a3b8"/>
+      <circle cx="783" cy="53" r="2" fill="#94a3b8"/>
+      <circle cx="705" cy="125" r="2" fill="#94a3b8"/>
+      <circle cx="783" cy="125" r="2" fill="#94a3b8"/>
+      <rect x="790" y="77" width="8" height="14" rx="2" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1"/>
+      <rect x="737" y="132" width="14" height="8" rx="2" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1"/>
+      <text x="744" y="36" text-anchor="middle" class="font-mono" font-size="9.5" letter-spacing="1.4" fill="#64748b">BLOCK</text>
+    </g>
+
+    <!-- 2. RADIATOR -->
+    <g id="radiator">
+      <rect x="996" y="42" width="146" height="70" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+      <rect x="1005" y="50" width="128" height="54" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+      <g stroke="#cbd5e1" stroke-width="1">
+        <line x1="1015" y1="53" x2="1015" y2="101"/>
+        <line x1="1023" y1="53" x2="1023" y2="101"/>
+        <line x1="1031" y1="53" x2="1031" y2="101"/>
+        <line x1="1039" y1="53" x2="1039" y2="101"/>
+        <line x1="1047" y1="53" x2="1047" y2="101"/>
+        <line x1="1055" y1="53" x2="1055" y2="101"/>
+        <line x1="1063" y1="53" x2="1063" y2="101"/>
+        <line x1="1071" y1="53" x2="1071" y2="101"/>
+        <line x1="1079" y1="53" x2="1079" y2="101"/>
+        <line x1="1087" y1="53" x2="1087" y2="101"/>
+        <line x1="1095" y1="53" x2="1095" y2="101"/>
+        <line x1="1103" y1="53" x2="1103" y2="101"/>
+        <line x1="1111" y1="53" x2="1111" y2="101"/>
+        <line x1="1119" y1="53" x2="1119" y2="101"/>
+        <line x1="1127" y1="53" x2="1127" y2="101"/>
+      </g>
+      <line x1="1008" y1="77" x2="1130" y2="77" stroke="url(#rad-bar-grad)" stroke-width="2.2" stroke-linecap="round" opacity="0.82"/>
+      <rect x="990" y="47" width="8" height="14" rx="2" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1"/>
+      <rect x="1061" y="110" width="14" height="8" rx="2" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1"/>
+      <text x="1069" y="34" text-anchor="middle" class="font-mono" font-size="9.5" letter-spacing="1.4" fill="#64748b">RADIATOR 360</text>
+    </g>
+
+    <!-- 3. CIRCULAR GAUGE -->
+    <g id="gauge">
+      <circle cx="744" cy="222" r="56" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+      <circle cx="744" cy="222" r="46" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+      <path d="M 708 243 A 42 42 0 1 1 780 243" fill="none" stroke="#e2e8f0" stroke-width="6" stroke-linecap="round"/>
+      <path d="M 708 243 A 42 42 0 1 1 776 195" fill="none" stroke="url(#accent-grad)" stroke-width="6" stroke-linecap="round"/>
+      <g stroke="#94a3b8" stroke-width="1.2">
+        <line x1="704" y1="245" x2="709" y2="242"/>
+        <line x1="698" y1="222" x2="704" y2="222"/>
+        <line x1="710" y1="188" x2="715" y2="192"/>
+        <line x1="744" y1="176" x2="744" y2="182"/>
+        <line x1="778" y1="188" x2="773" y2="192"/>
+        <line x1="790" y1="222" x2="784" y2="222"/>
+        <line x1="784" y1="245" x2="779" y2="242"/>
+      </g>
+      <g class="gauge-needle">
+        <line x1="744" y1="222" x2="768" y2="201" stroke="#1f2328" stroke-width="1.8" stroke-linecap="round"/>
+        <circle cx="744" cy="222" r="3.5" fill="#7c3aed"/>
+      </g>
+      <text x="744" y="251" text-anchor="middle" class="font-mono" font-size="12" font-weight="600" fill="#1f2328">31.4°C</text>
+      <text x="744" y="264" text-anchor="middle" class="font-mono" font-size="8.5" letter-spacing="1.2" fill="#64748b">COOLANT</text>
+    </g>
+
+    <!-- 4. MINI LCD PANEL -->
+    <g id="lcd-panel">
+      <rect x="842" y="156" width="300" height="122" rx="11" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+      <rect x="850" y="164" width="284" height="106" rx="7" fill="url(#lcd-bg)" stroke="#e2e8f0" stroke-width="1"/>
+      <line x1="850" y1="185" x2="1134" y2="185" stroke="#e2e8f0" stroke-width="1"/>
+      <circle cx="863" cy="174.5" r="3" fill="#2563eb" class="led-breathe"/>
+      <text x="873" y="178" class="font-mono" font-size="9.5" letter-spacing="1.5" fill="#475569">PANEL // LOOP</text>
+      <text x="1122" y="178" text-anchor="end" class="font-mono" font-size="9.5" fill="#64748b">LIVE</text>
+
+      <text x="863" y="205" class="font-mono" font-size="9" letter-spacing="1" fill="#64748b">PUMP</text>
+      <text x="863" y="220" class="font-mono" font-size="14" font-weight="600" fill="#1f2328">2850 <tspan font-size="9.5" font-weight="400" fill="#64748b">RPM</tspan></text>
+
+      <text x="863" y="241" class="font-mono" font-size="9" letter-spacing="1" fill="#64748b">FLOW</text>
+      <text x="863" y="256" class="font-mono" font-size="14" font-weight="600" fill="#1f2328">1.84 <tspan font-size="9.5" font-weight="400" fill="#64748b">L/m</tspan></text>
+
+      <line x1="964" y1="193" x2="964" y2="262" stroke="#e2e8f0" stroke-width="1"/>
+
+      <text x="976" y="204" class="font-mono" font-size="8.5" letter-spacing="1" fill="#64748b">THERMAL CURVE</text>
+      <path d="M 976 238 L 994 235 L 1012 232 L 1030 227 L 1048 228 L 1066 221 L 1084 218 L 1102 214 L 1118 215 L 1118 242 L 976 242 Z"
+            fill="url(#spark-fill)"/>
+      <path d="M 976 238 L 994 235 L 1012 232 L 1030 227 L 1048 228 L 1066 221 L 1084 218 L 1102 214 L 1118 215"
+            fill="none" stroke="url(#accent-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="1118" cy="215" r="3" fill="#2563eb" class="lcd-cursor"/>
+
+      <g transform="translate(976, 250)">
+        <rect x="0"   y="0" width="22" height="6" rx="2" fill="#e11d48" opacity="0.88"/>
+        <rect x="28"  y="0" width="22" height="6" rx="2" fill="#c026d3" opacity="0.88"/>
+        <rect x="56"  y="0" width="22" height="6" rx="2" fill="#7c3aed" opacity="0.88"/>
+        <rect x="84"  y="0" width="22" height="6" rx="2" fill="#4f46e5" opacity="0.88"/>
+        <rect x="112" y="0" width="22" height="6" rx="2" fill="#2563eb" opacity="0.88"/>
+      </g>
+    </g>
+  </g>
+</svg>
